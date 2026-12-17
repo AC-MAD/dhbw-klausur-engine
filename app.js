@@ -12,7 +12,7 @@
   if (!state) { state = { sets: L.parseImport(JSON.stringify(window.KE_SAMPLE)), attempts: [] }; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { toast('Speichern nicht möglich.'); } }
   save();
-  try { var p = JSON.parse(localStorage.getItem('klausurengine.plan')); if (p && p.name) $('#plan-pill').textContent = 'Demo-Plan: ' + p.name; } catch (e) {}
+  try { var p = JSON.parse(localStorage.getItem('klausurengine.plan')); if (p && p.name) $('#plan-pill').textContent = 'Vorschau: ' + p.name + ' (nicht gebucht)'; } catch (e) {}
 
   var exam = null, lastResult = null, tick = null, startCfg = null;
   function setById(id) { return state.sets.find(function (s) { return s.id === id; }); }

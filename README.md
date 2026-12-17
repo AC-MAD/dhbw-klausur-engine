@@ -4,7 +4,7 @@ Klausur-Engine für Studierende im dualen Studium: eigene Fragensets (Multiple C
 
 > **Hinweis:** Unabhängiges Projekt, kein offizielles Angebot der DHBW.
 
-**Live:** https://ac-mad.github.io/dhbw-klausur-engine/ · **App:** [app.html](https://ac-mad.github.io/dhbw-klausur-engine/app.html) · **Demo-Checkout:** [checkout.html](https://ac-mad.github.io/dhbw-klausur-engine/checkout.html)
+**Live:** https://ac-mad.github.io/dhbw-klausur-engine/ · **App:** [app.html](https://ac-mad.github.io/dhbw-klausur-engine/app.html) · **Tarif-Vorschau (nicht buchbar):** [checkout.html](https://ac-mad.github.io/dhbw-klausur-engine/checkout.html)
 
 ## Funktionen
 
@@ -15,15 +15,15 @@ Klausur-Engine für Studierende im dualen Studium: eigene Fragensets (Multiple C
 - **Import & Export (JSON)** – Sets sichern oder mit der Lerngruppe teilen. Ein dokumentiertes JSON-Format macht es einfach.
 - **Offline-freundlich & privat** – Alles bleibt im localStorage deines Browsers. Laufende Klausuren überstehen sogar ein Neuladen.
 
-## Preise
+## Preise (geplant, derzeit nicht buchbar)
 
 | Tarif | Preis | Enthalten |
 |---|---|---|
-| **Free** | 0 € für immer | Bis zu 3 Fragensets · Klausurmodus mit Timer · Auswertung & Fehlertraining · JSON-Export |
-| **Pro** | 3,99 € / Monat | Unbegrenzte Fragensets · JSON-Import & -Export · Verlauf & Statistiken · Druckansicht der Auswertung |
-| **Semester-Pass** | 9,99 € einmalig (6 Monate) | Alles aus Pro · 6 Monate Laufzeit · Kein Abo, keine Verlängerung · Ideal für die Klausurenphase |
+| **Free** | 0 € (geplant) | Bis zu 3 Fragensets · Klausurmodus mit Timer · Auswertung & Fehlertraining · JSON-Export |
+| **Pro** | 3,99 € / Monat (geplant) | Unbegrenzte Fragensets · JSON-Import & -Export · Verlauf & Statistiken · Druckansicht der Auswertung |
+| **Semester-Pass** | 9,99 € einmalig, 6 Monate (geplant) | Alles aus Pro · 6 Monate Laufzeit · Kein Abo, keine Verlängerung · Ideal für die Klausurenphase |
 
-> Der Checkout (`checkout.html`) ist ein **klar gekennzeichneter Demo-Checkout**: Tarifauswahl + Demo-Erfolgsseite, **keine echte Zahlung, keine Karten- oder Personendatenfelder**. Der gewählte Demo-Tarif wird nur im localStorage gespeichert. In der Demo sind alle Funktionen freigeschaltet; mit „(geplant)“ markierte Punkte sind noch nicht umgesetzt.
+> `checkout.html` ist eine **Tarif-Vorschau, keine Kaufseite**: Tarife sind nur geplant und nicht buchbar, es gibt keine Zahlung, keinen Vertrag und keine Karten- oder Personendatenfelder. Optional wird nur eine lokale Vorschau-Einstellung im localStorage gespeichert. Alle Funktionen sind derzeit kostenlos.
 
 ## Nutzung
 
@@ -69,7 +69,8 @@ Bewertung: MC volle Punkte nur bei exakt richtiger Auswahl; offene Fragen per Se
 | `index.html` | Landingpage (Hero, Funktionen, Preise, FAQ) |
 | `app.html`, `app.js` | Die App |
 | `logic.js` | Reine Rechen-/Bewertungslogik (Browser + Node) |
-| `checkout.html` | Demo-Checkout |
+| `checkout.html` | Tarif-Vorschau (nicht buchbar) |
+| `impressum.html`, `datenschutz.html` | ENTWURF-Platzhalter, vor Veröffentlichung ausfüllen und prüfen lassen |
 | `tests/logic.test.js` | Unit-Tests der Logik |
 
 ### Lokal starten & testen
@@ -84,7 +85,8 @@ node tests/logic.test.js
 
 ## Rechtliches
 
-- Impressum: [PLATZHALTER]
+- Impressum und Datenschutzerklärung: nur **ENTWURF-Platzhalter** (`impressum.html`, `datenschutz.html`), müssen vor einem echten Launch ausgefüllt und rechtlich geprüft werden.
+- Alle Seiten tragen `noindex, nofollow`, solange das Projekt ein Prototyp ist.
 - Alle Beispieldaten sind fiktiv. Es gibt keine echten Kund:innen, Bewertungen oder Ergebnisse.
 
 ## Lizenz

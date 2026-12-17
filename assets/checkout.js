@@ -1,4 +1,4 @@
-/* Demo-Checkout: KEINE echte Zahlung, es werden keine Zahlungsdaten erhoben. */
+/* Tarif-Vorschau: NICHT buchbar, KEINE Zahlung, kein Vertrag, keine Datenerhebung. Speichert nur eine lokale Vorschau-Einstellung. */
 (function(){
   'use strict';
   var cfg = window.CHECKOUT_CONFIG;
@@ -17,12 +17,11 @@
     var ack = document.getElementById('ack');
     var err = document.getElementById('form-error');
     if (!p){ err.textContent = 'Bitte wähle einen Tarif.'; return; }
-    if (!ack.checked){ err.textContent = 'Bitte bestätige, dass dies nur eine Demo ist.'; ack.focus(); return; }
+    if (!ack.checked){ err.textContent = 'Bitte bestätige, dass der Tarif nicht buchbar ist.'; ack.focus(); return; }
     err.textContent = '';
     try { localStorage.setItem(cfg.storageKey, JSON.stringify({plan:p.id, name:p.name, at:new Date().toISOString(), demo:true})); } catch(_){}
     form.hidden = true; success.hidden = false;
     document.getElementById('success-plan').textContent = p.name;
-    document.getElementById('demo-ref').textContent = 'DEMO-' + Math.random().toString(36).slice(2,8).toUpperCase();
     success.querySelector('h2').focus();
   });
   document.getElementById('reset-plan').addEventListener('click', function(){

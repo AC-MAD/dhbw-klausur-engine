@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klausur-Engine – App</title>
+<meta name="description" content="Klausur-Engine: Fragensets erstellen, Klausur unter Zeitdruck simulieren, auswerten und Fehler gezielt wiederholen.">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+:root{--accent:#7c3aed;--accent-soft:#f1eafe}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.2rem;padding:.3rem .8rem;border-radius:10px;background:var(--accent-soft)}
+.timer.low{background:#fde8e7;color:var(--danger)}
+.opt{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:.7rem .8rem;margin-bottom:.5rem;background:#fff;cursor:pointer;font-weight:500}
+.opt input{margin-top:.3rem}
+.opt.correct{border-color:var(--ok);background:#e8f6ee}.opt.wrong{border-color:var(--danger);background:#fdeceb}
+.qnav{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0}
+.qnav button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;color:var(--text)}
+.qnav button.done{background:var(--accent-soft);border-color:var(--accent)}
+.qnav button[aria-current=true]{outline:3px solid var(--accent)}
+.status{font-size:.78rem;font-weight:800;border-radius:999px;padding:.15rem .55rem;white-space:nowrap}
+.status.richtig{background:#e8f6ee;color:var(--ok)}.status.falsch{background:#fdeceb;color:var(--danger)}.status.teilweise{background:#fff4e0;color:#8a5300}.status.offen{background:var(--accent-soft);color:var(--accent)}
+.qedit{border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem;background:#fcfcfe}
+.score{font-size:2.4rem;font-weight:800;margin:.2rem 0}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><span class="logo" aria-hidden="true">KE</span>Klausur-Engine</a>
+  <nav class="main" aria-label="Hauptnavigation"><ul>
+    <li><a href="index.html">Start</a></li>
+    <li><a href="app.html" aria-current="page">App</a></li>
+    <li><a href="checkout.html">Tarife</a></li>
+  </ul></nav>
+  <span class="plan-pill" id="plan-pill">Plan: Free</span>
+</div></header>
+
+<main id="main" class="app-main"><div class="wrap">
+  <h1 class="sr-only">Klausur-Engine App</h1>
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <!-- Bibliothek -->
+  <section id="view-library" data-view>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 style="margin:0">Meine Fragensets</h2>
+        <div class="row">
+          <button class="btn" type="button" id="btn-new">+ Neues Set</button>
+          <label class="btn secondary" for="import-file" style="margin:0">JSON importieren<input id="import-file" type="file" accept=".json,application/json" class="sr-only"></label>
+          <button class="btn secondary" type="button" id="btn-export-all">Alle exportieren</button>
+        </div>
+      </div>
+      <div id="set-list" style="margin-top:1rem"></div>
+    </div>
+    <div class="panel">
+      <h2>Verlauf</h2>
+      <div id="history" class="table-scroll"></div>
+    </div>
+  </section>
+
+  <!-- Start-Dialog -->
+  <section id="view-start" data-view hidden>
+    <form class="panel" id="start-form">
+      <h2 id="start-title" tabindex="-1">Klausur starten</h2>
+      <p id="start-info" class="muted"></p>
+      <label style="display:flex;gap:.5rem;font-weight:500"><input type="checkbox" id="opt-timed" checked> Mit Zeitlimit (Klausurmodus)</label>
+      <div class="field" style="max-width:220px;margin-top:.6rem"><label for="opt-minutes">Minuten</label><input id="opt-minutes" type="number" min="1" max="600"></div>
+      <label style="display:flex;gap:.5rem;font-weight:500"><input type="checkbox" id="opt-shuffle"> Fragen mischen</label>
+      <div class="row" style="margin-top:1rem"><button class="btn" type="submit">Los geht’s</button><button class="btn ghost" type="button" data-go="library">Abbrechen</button></div>
+    </form>
+  </section>
+
+  <!-- Prüfung -->
+  <section id="view-exam" data-view hidden>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 id="exam-title" style="margin:0"></h2>
+        <span id="timer" class="timer" aria-label="Verbleibende Zeit"></span>
+      </div>
+      <nav class="qnav" id="qnav" aria-label="Fragenübersicht"></nav>
+      <div id="question"></div>
+      <div class="row" style="margin-top:1rem;justify-content:space-between">
+        <div class="row"><button class="btn secondary" type="button" id="btn-prev">← Zurück</button><button class="btn secondary" type="button" id="btn-next">Weiter →</button></div>
+        <button class="btn" type="button" id="btn-submit">Abgeben</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auswertung -->
+  <section id="view-result" data-view hidden>
+    <div class="panel" id="result-summary"></div>
+    <div id="result-list"></div>
+    <div class="row no-print"><button class="btn" type="button" id="btn-retry-mistakes">Fehler wiederholen</button><button class="btn secondary" type="button" id="btn-retry">Nochmal komplett</button><button class="btn secondary" type="button" id="btn-print">Drucken</button><button class="btn ghost" type="button" data-go="library">Zur Bibliothek</button></div>
+  </section>
+
+  <!-- Editor -->
+  <section id="view-editor" data-view hidden>
+    <form class="panel" id="editor-form" novalidate>
+      <h2 id="editor-title" tabindex="-1">Set bearbeiten</h2>
+      <div class="row">
+        <div class="field" style="flex:3 1 260px"><label for="e-title">Titel</label><input id="e-title" maxlength="100"></div>
+        <div class="field" style="flex:1 1 120px"><label for="e-time">Zeitlimit (Min.)</label><input id="e-time" type="number" min="0" max="600"></div>
+      </div>
+      <div class="field"><label for="e-desc">Beschreibung (optional)</label><input id="e-desc" maxlength="200"></div>
+      <div id="e-questions"></div>
+      <div class="row"><button class="btn secondary" type="button" id="add-mc">+ Multiple-Choice-Frage</button><button class="btn secondary" type="button" id="add-open">+ Offene Frage</button></div>
+      <div id="e-errors" class="neg" role="alert" style="margin:1rem 0"></div>
+      <div class="row"><button class="btn" type="submit">Speichern</button><button class="btn ghost" type="button" data-go="library">Abbrechen</button></div>
+    </form>
+  </section>
+</div></main>
+
+<footer class="site"><div class="wrap">
+  <span>© 2026 Klausur-Engine · Alle Rechte vorbehalten · Kein offizielles Angebot der DHBW</span>
+  <span><a href="index.html#faq">FAQ</a> · Impressum: [PLATZHALTER]</span>
+</div></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="logic.js"></script>
+<script src="sample-set.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
